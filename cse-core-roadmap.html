@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSE Core Learning Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="description" content="A sequential CSE learning roadmap from day zero to placement-ready.">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f9f8f6;
+    --surface: #ffffff;
+    --surface2: #f3f2ef;
+    --border: #e4e2dc;
+    --border2: #d0cec7;
+    --text: #1a1917;
+    --text2: #6b6860;
+    --text3: #9c9a94;
+    --accent: #2563eb;
+    --hero-bg: #1a1917;
+    --notice-bg: #fffbeb; --notice-border: #fcd34d; --notice-h3: #92400e; --notice-p: #78350f;
+    --pnote-bg: #fffbeb; --pnote-border: #fcd34d; --pnote-color: #92400e;
+
+    --c0-bg: #f3f2ef; --c0-text: #44423e; --c0-border: #c5c2ba;
+    --c1-bg: #eeecfe; --c1-text: #3730a3; --c1-border: #a5b4fc;
+    --c2-bg: #e0f5ec; --c2-text: #065f46; --c2-border: #6ee7b7;
+    --c3-bg: #e0f2fe; --c3-text: #075985; --c3-border: #7dd3fc;
+    --c4-bg: #fef3c7; --c4-text: #92400e; --c4-border: #fcd34d;
+    --c5-bg: #ecfdf5; --c5-text: #065f46; --c5-border: #34d399;
+    --c6-bg: #fce7f3; --c6-text: #831843; --c6-border: #f9a8d4;
+    --c7-bg: #fff7ed; --c7-text: #9a3412; --c7-border: #fdba74;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0f0e0d;
+    --surface: #1c1b19;
+    --surface2: #242321;
+    --border: #2e2c29;
+    --border2: #3d3b37;
+    --text: #f0ede8;
+    --text2: #9c9a94;
+    --text3: #5c5a56;
+    --accent: #60a5fa;
+    --hero-bg: #080807;
+    --notice-bg: #211800; --notice-border: #854d0e; --notice-h3: #fbbf24; --notice-p: #fde68a;
+    --pnote-bg: #1c1400; --pnote-border: #a16207; --pnote-color: #fcd34d;
+
+    --c0-bg: #242321; --c0-text: #d3d1c7; --c0-border: #4a4844;
+    --c1-bg: #1e1b4b; --c1-text: #c7d2fe; --c1-border: #4338ca;
+    --c2-bg: #022c22; --c2-text: #6ee7b7; --c2-border: #065f46;
+    --c3-bg: #0c2a47; --c3-text: #7dd3fc; --c3-border: #0369a1;
+    --c4-bg: #3f2307; --c4-text: #fcd34d; --c4-border: #b45309;
+    --c5-bg: #032013; --c5-text: #86efac; --c5-border: #166534;
+    --c6-bg: #3b0a20; --c6-text: #f9a8d4; --c6-border: #9d174d;
+    --c7-bg: #3c1408; --c7-text: #fdba74; --c7-border: #c2410c;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--hero-bg);
+    color: #fff;
+    padding: 64px 24px 56px;
+    text-align: center;
+    transition: background 0.25s ease;
+  }
+  .hero-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: #9ca3af;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 600;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 span { color: #93c5fd; }
+  .hero p {
+    font-size: 15px;
+    color: #9ca3af;
+    max-width: 560px;
+    margin: 0 auto 28px;
+    line-height: 1.65;
+  }
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+  .hero-tag {
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 99px;
+    border: 1px solid #374151;
+    color: #9ca3af;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ── THEME TOGGLE ── */
+  .theme-btn {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 999;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border2);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    transition: background 0.2s, border-color 0.2s, transform 0.15s;
+  }
+  .theme-btn:hover { transform: scale(1.08); background: var(--surface2); }
+
+  /* ── SEARCH ── */
+  .search-wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  .search-box {
+    margin: 20px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .search-box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(96,165,250,0.15); }
+  .search-icon { color: var(--text3); font-size: 14px; flex-shrink: 0; }
+  .search-input {
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+    flex: 1;
+  }
+  .search-input::placeholder { color: var(--text3); }
+  .search-count { font-size: 11px; color: var(--text3); font-family: 'JetBrains Mono', monospace; white-space: nowrap; }
+  .stage.hidden { display: none; }
+
+  /* ── NOTICE BOX ── */
+  .notice-wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  .notice {
+    margin: 16px 0 0;
+    background: var(--notice-bg);
+    border: 1px solid var(--notice-border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    transition: background 0.25s, border-color 0.25s;
+  }
+  .notice-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .notice h3 { font-size: 13px; font-weight: 600; color: var(--notice-h3); margin-bottom: 4px; }
+  .notice p { font-size: 13px; color: var(--notice-p); line-height: 1.55; }
+
+  /* ── MAIN LAYOUT ── */
+  .main { max-width: 860px; margin: 0 auto; padding: 20px 20px 80px; }
+
+  /* ── LEGEND ── */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 28px 0 8px;
+  }
+  .leg-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text2);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 10px;
+  }
+  .leg-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── STAGE ── */
+  .stages { position: relative; }
+  .stages::before {
+    content: '';
+    position: absolute;
+    left: 22px;
+    top: 44px;
+    bottom: 0;
+    width: 1.5px;
+    background: var(--border);
+    z-index: 0;
+  }
+
+  .stage { position: relative; margin-bottom: 4px; }
+
+  .stage-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    cursor: pointer;
+    padding: 12px 0;
+    position: relative;
+    z-index: 1;
+    user-select: none;
+  }
+  .stage-head:hover .stage-title { color: var(--accent); }
+
+  .stage-num {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    flex-shrink: 0;
+    border: 1.5px solid;
+    background: var(--surface);
+    transition: transform 0.15s;
+  }
+  .stage-head:hover .stage-num { transform: scale(1.05); }
+
+  .stage-num.c0 { color: var(--c0-text); border-color: var(--c0-border); background: var(--c0-bg); }
+  .stage-num.c1 { color: var(--c1-text); border-color: var(--c1-border); background: var(--c1-bg); }
+  .stage-num.c2 { color: var(--c2-text); border-color: var(--c2-border); background: var(--c2-bg); }
+  .stage-num.c3 { color: var(--c3-text); border-color: var(--c3-border); background: var(--c3-bg); }
+  .stage-num.c4 { color: var(--c4-text); border-color: var(--c4-border); background: var(--c4-bg); }
+  .stage-num.c5 { color: var(--c5-text); border-color: var(--c5-border); background: var(--c5-bg); }
+  .stage-num.c6 { color: var(--c6-text); border-color: var(--c6-border); background: var(--c6-bg); }
+  .stage-num.c7 { color: var(--c7-text); border-color: var(--c7-border); background: var(--c7-bg); }
+
+  .stage-meta { flex: 1; padding-top: 10px; }
+  .stage-title {
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.15s;
+    letter-spacing: -0.01em;
+  }
+  .stage-sub {
+    font-size: 13px;
+    color: var(--text2);
+    margin-top: 2px;
+    line-height: 1.45;
+  }
+  .stage-arrow {
+    font-size: 12px;
+    color: var(--text3);
+    transition: transform 0.2s;
+    padding-top: 12px;
+    flex-shrink: 0;
+  }
+
+  /* ── BODY ── */
+  .stage-body {
+    padding: 0 0 0 60px;
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.35s ease, padding-bottom 0.35s ease;
+  }
+  .stage-body.open { max-height: 9999px; padding-bottom: 8px; }
+
+  .parallel-note {
+    font-size: 12.5px;
+    color: var(--pnote-color);
+    background: var(--pnote-bg);
+    border-left: 3px solid var(--pnote-border);
+    padding: 8px 12px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 14px;
+    line-height: 1.5;
+    transition: background 0.25s, color 0.25s, border-color 0.25s;
+  }
+
+  .group { margin-bottom: 18px; }
+  .group:last-child { margin-bottom: 4px; }
+  .group-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .group-desc {
+    font-size: 13px;
+    color: var(--text2);
+    margin-bottom: 10px;
+    line-height: 1.6;
+  }
+
+  .topic-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    transition: background 0.25s, border-color 0.25s, box-shadow 0.15s;
+  }
+  .topic-card:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.07); border-color: var(--border2); }
+  .topic-card:last-child { margin-bottom: 0; }
+  .topic-card h4 {
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    letter-spacing: -0.01em;
+  }
+  .topic-desc {
+    font-size: 12.5px;
+    color: var(--text2);
+    margin-bottom: 12px;
+    line-height: 1.55;
+  }
+
+  .res-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .res-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12.5px;
+  }
+  .res-arrow { color: var(--text3); margin-top: 2px; flex-shrink: 0; font-size: 11px; }
+  .res-content { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .res-content a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .res-content a:hover { text-decoration: underline; }
+
+  .tag {
+    font-size: 10px;
+    padding: 1px 7px;
+    border-radius: 99px;
+    font-family: 'JetBrains Mono', monospace;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    transition: background 0.25s, color 0.25s;
+  }
+  .tag-must { background: var(--c1-bg); color: var(--c1-text); border-color: var(--c1-border); }
+  .tag-yt   { background: var(--c7-bg); color: var(--c7-text); border-color: var(--c7-border); }
+  .tag-free { background: var(--c2-bg); color: var(--c2-text); border-color: var(--c2-border); }
+  .tag-paid { background: var(--c4-bg); color: var(--c4-text); border-color: var(--c4-border); }
+  .tag-written { background: var(--c0-bg); color: var(--c0-text); border-color: var(--c0-border); }
+
+  .unlocks-box {
+    font-size: 12.5px;
+    color: var(--text2);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+  .unlocks-icon { flex-shrink: 0; font-size: 14px; margin-top: 1px; }
+  .unlocks-box strong { color: var(--text); font-weight: 600; }
+
+  /* ── SECTION DIVIDERS ── */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0 8px;
+    padding-left: 60px;
+  }
+  .section-divider span {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text3);
+    white-space: nowrap;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 12px;
+    color: var(--text3);
+    border-top: 1px solid var(--border);
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .footer a { color: var(--text2); }
+
+  /* ── MOBILE ── */
+  @media (max-width: 600px) {
+    .hero { padding: 48px 16px 40px; }
+    .main { padding: 16px 16px 60px; }
+    .stage-body { padding-left: 52px; }
+    .section-divider { padding-left: 52px; }
+    .stages::before { left: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<button class="theme-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
+
+<div class="hero">
+  <div class="hero-label">// learning roadmap</div>
+  <h1>CSE Core <span>Roadmap</span></h1>
+  <p>A sequential guide to everything you need to know as a computer science student — from day zero to placement-ready.</p>
+  <div class="hero-tags">
+    <span class="hero-tag">C / C++ / Java / Python</span>
+    <span class="hero-tag">DSA</span>
+    <span class="hero-tag">Web Dev</span>
+    <span class="hero-tag">Docker</span>
+    <span class="hero-tag">System Design</span>
+    <span class="hero-tag">100% free resources</span>
+  </div>
+</div>
+
+<div class="search-wrap">
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input class="search-input" id="searchInput" type="text" placeholder="Search stages, topics, resources…" autocomplete="off">
+    <span class="search-count" id="searchCount"></span>
+  </div>
+</div>
+
+<div class="notice-wrap">
+  <div class="notice">
+    <div class="notice-icon">💡</div>
+    <div>
+      <h3>on using the resources listed</h3>
+      <p>Each topic lists 2–3 options so you can pick the one that fits your style — video vs. text, Hindi vs. English, fast vs. detailed. <strong>You do not need to do all of them.</strong> Pick one, finish it, move on. Use a second resource only if you're genuinely stuck and need a different explanation. Repetition of the same material is waste.</p>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="legend">
+    <div class="leg-item"><div class="leg-dot" style="background:#818cf8"></div>languages</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#34d399"></div>CS theory</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#60a5fa"></div>web dev</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#fbbf24"></div>DevOps</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#f472b6"></div>optional</div>
+    <div class="leg-item">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#3730a3;background:#eeecfe;padding:2px 6px;border-radius:4px;border:1px solid #a5b4fc">must-do</span>
+      = the one resource to prioritize
+    </div>
+  </div>
+
+  <div class="stages" id="stages"></div>
+
+  <div class="footer">
+    All resources listed are free unless marked <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#92400e;background:#fef3c7;padding:1px 5px;border-radius:4px;border:1px solid #fcd34d">paid</span>. 
+    Roadmap covers CSE core — AI/ML is a separate track. Good luck. 🚀
+  </div>
+
+</div>
+
+<script>
+const stages = [
+  {
+    num:"00", col:"c0",
+    title:"Terminal, Linux & Git",
+    sub:"before anything else — the tools every developer lives in",
+    note:null,
+    groups:[
+      {
+        label:"why first",
+        desc:"Every single thing in this roadmap happens in a terminal. Git is how the entire industry manages code. Set these up before writing a single line of any language.",
+        cards:[]
+      },
+      {
+        label:"Linux & Terminal",
+        cards:[
+          {
+            title:"Linux command line basics",
+            desc:"Navigation, file manipulation, permissions, pipes, redirection, SSH. You don't need to become a sysadmin — just be comfortable living in a terminal.",
+            res:[
+              { url:"https://missing.csail.mit.edu/", text:"MIT — The Missing Semester of Your CS Education", tags:["must","free"] },
+              { url:"https://www.youtube.com/watch?v=ZtqBQ68cfJc", text:"freeCodeCamp — Linux command line full course", tags:["yt","free"] },
+            ]
+          }
+        ]
+      },
+      {
+        label:"Git & GitHub",
+        cards:[
+          {
+            title:"Git version control",
+            desc:"Commits, branches, merging, rebasing, pull requests. This is how every team in the world writes code together. Use Git from day one of any project.",
+            res:[
+              { url:"https://www.youtube.com/watch?v=RGOj5yH7evk", text:"freeCodeCamp — Git & GitHub crash course", tags:["yt","free","must"] },
+              { url:"https://learngitbranching.js.org/", text:"learngitbranching.js.org — interactive visual practice", tags:["free"] },
+              { url:"https://www.theodinproject.com/paths/foundations/courses/foundations#git-basics", text:"The Odin Project — Git basics", tags:["free"] },
+            ]
+          }
+        ]
+      }
+    ],
+    unlocks:"Everything. Every future project gets pushed to GitHub. Start using Git from day one of learning any language."
+  },
+  {
+    num:"01", col:"c1",
+    title:"C Programming",
+    sub:"the root of almost all modern languages — teaches you how computers actually work",
+    note:null,
+    groups:[
+      {
+        label:"why C first",
+        desc:"C forces you to think about memory, pointers, and how programs actually run. Java and Python hide all of this from you. Learning C first means you'll understand what's happening underneath every language you use later.",
+        cards:[]
+      },
+      {
+        label:"the language",
+        cards:[
+          {
+            title:"C — full language",
+            desc:"Variables, control flow, functions, arrays, pointers, dynamic memory (malloc/free), structs, file I/O. Pointers are the hard part — spend real time there. Don't rush past them.",
+            res:[
+              { url:"https://cs50.harvard.edu/x/", text:"CS50x (Harvard) — uses C, the best intro CS course in existence", tags:["free","must"] },
+              { url:"https://www.youtube.com/playlist?list=PLBlnK6fEyqRggZZgYpPMUxdY1CYkZtARR", text:"Neso Academy — C programming full playlist", tags:["yt","free"] },
+              { url:"https://www.youtube.com/@JennyslecturesCSIT", text:"Jenny's Lectures — C programming series", tags:["yt","free"] },
+            ]
+          }
+        ]
+      }
+    ],
+    unlocks:"C++ (C + OOP), understanding of memory and pointers for DSA, OS concepts"
+  },
+  {
+    num:"02", col:"c1",
+    title:"Python",
+    sub:"your workhorse language — scripting, automation, backend, and eventually ML",
+    note:"can be done parallel with C — they don't conflict with each other",
+    groups:[
+      {
+        label:"why Python",
+        desc:"Fastest language to prototype in. Most used for backend scripting, automation, data work, and ML. You'll use this constantly throughout college and beyond.",
+        cards:[]
+      },
+      {
+        label:"fundamentals",
+        cards:[
+          {
+            title:"Python core language",
+            desc:"Syntax, data structures (list, dict, set, tuple), functions, OOP, file I/O, error handling, list comprehensions, generators. Get to the point where you can solve problems comfortably.",
+            res:[
+              { url:"https://www.youtube.com/watch?v=rfscVS0vtbw", text:"freeCodeCamp — Python full course for beginners (4 hrs)", tags:["yt","free","must"] },
+              { url:"https://cs50.harvard.edu/python/", text:"CS50P (Harvard) — Python for programmers", tags:["free"] },
+              { url:"https://www.youtube.com/@coreyms", text:"Corey Schafer — Python tutorials playlist", tags:["yt","free"] },
+            ]
+          },
+          {
+            title:"Python intermediate",
+            desc:"Virtual environments, pip, modules, decorators, context managers, regex, os/sys modules, standard library. This is what separates scripting from real Python development.",
+            res:[
+              { url:"https://docs.python.org/3/tutorial/", text:"Official Python Tutorial — actually very well written", tags:["free","written"] },
+              { url:"https://www.youtube.com/watch?v=HGOBQPFzWKo", text:"freeCodeCamp — Intermediate Python programming", tags:["yt","free"] },
+            ]
+          }
+        ]
+      }
+    ],
+    unlocks:"backend development, scripting, automation, AI/ML (separate track)"
+  },
+  {
+    num:"03", col:"c1",
+    title:"C++ & Object-Oriented Programming",
+    sub:"the language of DSA, competitive programming, and systems work",
+    note:null,
+    groups:[
+      {
+        label:"why C++ for DSA",
+        desc:"Almost all DSA content and competitive programmers use C++ because of the STL — it gives you vectors, maps, sets, queues, stacks built-in. If you've done C, learning C++ is fast.",
+        cards:[]
+      },
+      {
+        label:"the language",
+        cards:[
+          {
+            title:"C++ language fundamentals",
+            desc:"C++ is mostly C + OOP + STL. Focus on: classes, inheritance, polymorphism, references, templates, move semantics basics.",
+            res:[
+              { url:"https://www.youtube.com/watch?v=8jLOx1hD3_o", text:"freeCodeCamp — C++ full course (31 hrs)", tags:["yt","free","must"] },
+              { url:"https://www.youtube.com/@TheCherno", text:"The Cherno — C++ series (deep, production-level)", tags:["yt","free"] },
+            ]
+          },
+          {
+            title:"OOP concepts — learn these deeply",
+            desc:"Classes and objects, encapsulation, abstraction, inheritance, polymorphism, interfaces, SOLID principles. These show up in every technical interview.",
+            res:[
+              { url:"https://www.youtube.com/playlist?list=PL9gnSGHSqcno1G3XjUbwzXHL8_qaus5ZP", text:"Kunal Kushwaha — OOP series (concepts apply to all languages)", tags:["yt","free","must"] },
+            ]
+          },
+          {
+            title:"STL — Standard Template Library",
+            desc:"vector, map, unordered_map, set, stack, queue, priority_queue, sort, lower_bound, upper_bound. Master these — they're your toolkit for every DSA problem.",
+            res:[
+              { url:"https://www.youtube.com/watch?v=RRVYpIET_RU", text:"Striver — Complete C++ STL in one video", tags:["yt","free","must"] },
+            ]
+          }
+        ]
+      }
+    ],
+    unlocks:"DSA (your primary tool), competitive programming, systems programming"
+  },
+  {
+    num:"04", col:"c1",
+    title:"Java",
+    sub:"industry standard — enterprise backend, Android, most interview languages",
+    note:"learn after C++ — you'll pick it up fast since OOP already makes sense",
+    groups:[
+      {
+        label:"why Java",
+        desc:"Most large company codebases use Java or Kotlin. Spring Boot (Java framework) powers a huge percentage of backend services. Also the most common interview language after C++ in Indian product companies.",
+        cards:[]
+      },
+      {
+        label:"the language",
+        cards:[
+          {
+            title:"Java fundamentals",
+            desc:"Syntax, data types, OOP in Java (classes, interfaces, abstract classes), exception handling, generics, streams (Java 8+), lambda expressions.",
+            res:[
+              { url:"https://www.youtube.com/playlist?list=PL9gnSGHSqcnp39cTyB1dY8V6JX2RUW_Db", text:"Kunal Kushwaha — Java + DSA bootcamp (full, free, outstanding)", tags:["yt","free","must"] },
+              { url:"https://www.youtube.com/watch?v=eIrMbAQSU34", text:"Programming with Mosh — Java for beginners (2.5 hrs)", tags:["yt","free"] },
+            ]
+          },
+          {
+            title:"Java Collections Framework & internals",
+            desc:"ArrayList, LinkedList, HashMap, TreeMap, LinkedHashMap, HashSet, PriorityQueue. Understand HashMap internals (hash function, collision, load factor) — interviews love this topic.",
+            res:[
+              { url:"https://www.youtube.com/watch?v=oZXT2RZeaVs", text:"Telusko — Java collections deep dive", tags:["yt","free"] },
+            ]
+          }
+        ]
+      }
+    ],
+    unlocks:"Spring Boot (backend), Android development, enterprise codebases"
+  },
+  {
+    num:"05", col:"c2",
+    title:"Data Structures & Algorithms",
+    sub:"the single most important skill for internships and placements — start early, never stop",
+    note:"start after Stage 03 (once C++ STL is clear). run this continuously alongside everything else — every single day.",
+    groups:[
+      {
+        label:"the order within DSA",
+        desc:"Don't jump around. This sequence exists because each topic builds on the last. Follow Striver's A2Z sheet — it's already structured this way.",
+        cards:[]
+      },
+      {
+        label:"Stage 1 · Arrays, Strings, Recursion",
+        cards:[
+          {
+            title:"Arrays, Strings, Math, Recursion & Complexity",
+            desc:"Big O time/space analysis. Array techniques: prefix sums, sliding window, two pointers. String manipulation. Basic recursion and backtracking. This alone covers ~30% of all real interview problems.",
+            res:[
+              { url:"https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2/", text:"Striver's A2Z DSA Sheet — follow this top to bottom", tags:["free","must"] },
+              { url:"https://www.youtube.com/@takeUforward", text:"Striver (TakeUForward) YouTube — video for every single topic", tags:["yt","free","must"] },
+              { url:"https://www.youtube.com/playlist?list=PLDN4rrl48XKpZkf03iYFl-O29szjTrs_O", text:"Abdul Bari — Algorithms playlist (theory depth)", tags:["yt","free"] },
+            ]
+          }
+        ]
+      },
+      {
+        label:"Stage 2 · Linked Lists, Stacks, Queues, Hashing",
+        cards:[
+          {
+            title:"Linear data structures",
+            desc:"Singly/doubly/circular linked lists. Stack implementations and applications (monotonic stack). Queues and deques. Hashing — HashMap/HashSet internals, collision handling, frequency problems.",
+            res:[
+              { url:"https://neetcode.io/roadmap", text:"NeetCode.io — grouped by pattern, excellent for LeetCode", tags:["free","must"] },
+              { url:"https://leetcode.com/", text:"LeetCode — solve easy first, medium after ~50 easies", tags:["free"] },
+            ]
+          }
+        ]
+      },
+      {
+        label:"Stage 3 · Trees & Graphs",
+        cards:[
+          {
+            title:"Binary trees, BST, heaps, tries",
+            desc:"Tree traversals (inorder, preorder, postorder, BFS level-order), BST operations and properties, heap/priority queue, trie for string problems. Trees appear in ~25% of interviews.",
+            res:[
+              { url:"https://www.youtube.com/watch?v=fAAZixBzIAI", text:"freeCodeCamp — Binary Tree algorithms for coding interviews", tags:["yt","free"] },
+            ]
+          },
+          {
+            title:"Graphs — BFS, DFS, shortest paths",
+            desc:"Adjacency list/matrix, BFS, DFS, topological sort, Dijkstra's algorithm, Bellman-Ford, Union Find (DSU), cycle detection. Graphs are the hardest and most valued DSA topic at interviews.",
+            res:[
+              { url:"https://www.youtube.com/playlist?list=PLIA_seGogbkGDYq-dnVCsELEIq-7HoNo_", text:"William Fiset — Graph theory algorithms full course", tags:["yt","free","must"] },
+              { url:"https://www.youtube.com/watch?v=09_LlHjoEiY", text:"freeCodeCamp — Graph algorithms for coding interviews", tags:["yt","free"] },
+            ]
+          }
+        ]
+      },
+      {
+        label:"Stage 4 · Dynamic Programming",
+        cards:[
+          {
+            title:"Dynamic programming — patterns",
+            desc:"Memoization and tabulation. Classic patterns: 0/1 knapsack, LCS, LIS, matrix chain multiplication, DP on trees, DP on grids. Do NOT rush here. Get trees and graphs fully solid first.",
+            res:[
+              { url:"https://www.youtube.com/playlist?list=PLgUwDviBIf0qUlt5H_kiKYaNSqJ81PMMY", text:"Striver — DP Series (best structured DP playlist on YouTube)", tags:["yt","free","must"] },
+              { url:"https://www.youtube.com/watch?v=oBt53YbR9Kk", text:"freeCodeCamp — Dynamic programming for beginners (5 hrs)", tags:["yt","free"] },
+            ]
+          }
+        ]
+      }
+    ],
+    unlocks:"every product company interview. this is the filter. there is no shortcut."
+  },
+  {
+    num:"06", col:"c2",
+    title:"Core CS Theory — OS, Networks, DBMS",
+    sub:"the subjects your college will teach — but self-studying first gives you a massive edge",
+    note:"run this parallel to DSA. one topic per week alongside daily DSA practice is a good pace.",
+    groups:[
+      {
+        label:"Operating Systems",
+        cards:[
+          {
+            title:"OS concepts",
+            desc:"Processes vs threads, CPU scheduling algorithms (FCFS, SJF, Round Robin), deadlocks (detection, prevention, avoidance), memory management (paging, segmentation, virtual memory), semaphores, mutexes, file systems.",
+            res:[
+              { url:"https://www.youtube.com/playlist?list=PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O", text:"Neso Academy — Operating Systems full playlist", tags:["yt","free","must"] },
+              { url:"https://www.youtube.com/playlist?list=PLxCzCOWd7aiGz9donHRrE9I3Mwn6XdP8p", text:"Gate Smashers — OS playlist", tags:["yt","free"] },
+            ]
+          }
+        ]
+      },
+      {
+        label:"Computer Networks",
+        cards:[
+          {
+            title:"CN concepts",
+            desc:"OSI model, TCP/IP stack, HTTP/HTTPS in depth, DNS, IP addressing and subnetting, routing protocols, TCP vs UDP, sockets, TLS/SSL basics. As a backend developer you use this every single day.",
+            res:[
+              { url:"https://www.youtube.com/playlist?list=PLBlnK6fEyqRgMCUAG0XRw78UA8qnv6jEx", text:"Neso Academy — Computer Networks full playlist", tags:["yt","free","must"] },
+              { url:"https://www.youtube.com/watch?v=qiQR5rTSshw", text:"freeCodeCamp — Computer Networking full course", tags:["yt","free"] },
+              { url:"https://www.youtube.com/@hnasr", text:"Hussein Nasser — backend and networking deep dives", tags:["yt","free"] },
+            ]
+          }
+        ]
+      },
+      {
+        label:"DBMS — Theory & SQL",
+        cards:[
+          {
+            title:"DBMS theory",
+            desc:"Relational model, ER diagrams, normalization (1NF, 2NF, 3NF, BCNF), transactions, ACID properties, indexing, B-trees and B+ trees, concurrency control, two-phase locking.",
+            res:[
+              { url:"https://www.youtube.com/playlist?list=PLxCzCOWd7aiFAN6I8CuViBuCdJgiOkT2Y", text:"Gate Smashers — DBMS full playlist", tags:["yt","free","must"] },
+              { url:"https://www.youtube.com/playlist?list=PLBlnK6fEyqRi_CUQ-FXxgzKQ8dqhvqua5", text:"Neso Academy — DBMS playlist", tags:["yt","free"] },
+            ]
+          },
+          {
+            title:"SQL — practical",
+            desc:"SELECT, JOINs (inner, left, right, full), GROUP BY, HAVING, subqueries, window functions (ROW_NUMBER, RANK, LAG/LEAD), indexes, query optimization. You will write SQL every day as a developer.",
+            res:[
+              { url:"https://sqlbolt.com/", text:"SQLBolt — interactive SQL lessons from scratch", tags:["free","must"] },
+              { url:"https://www.youtube.com/watch?v=HXV3zeQKqGY", text:"freeCodeCamp — SQL full course (4 hrs)", tags:["yt","free"] },
+              { url:"https://mode.com/sql-tutorial/", text:"Mode Analytics SQL Tutorial — advanced SQL practice", tags:["free"] },
+            ]
+          }
+        ]
+      }
+    ],
+    unlocks:"system design, backend development, every core CS interview round"
+  },
+  {
+    num:"07", col:"c3",
+    title:"Web Development — HTML, CSS, JavaScript",
+    sub:"the frontend layer — how browsers work and how UIs are built",
+    note:null,
+    groups:[
+      {
+        label:"HTML & CSS",
+        cards:[
+          {
+            title:"HTML — structure",
+            desc:"Semantic HTML5 elements, forms, tables, media, accessibility basics (alt text, ARIA labels). Don't over-invest here — 3–4 days max. HTML is learned by doing.",
+            res:[
+              { url:"https://www.theodinproject.com/paths/foundations", text:"The Odin Project — Foundations path (HTML + CSS + JS together)", tags:["free","must"] },
+              { url:"https://www.youtube.com/watch?v=G3e-cpL7ofc", text:"SuperSimpleDev — HTML & CSS full course", tags:["yt","free"] },
+            ]
+          },
+          {
+            title:"CSS — layout & styling",
+            desc:"Box model, flexbox, CSS grid, responsive design, media queries, CSS variables, transitions and animations, specificity. Kevin Powell is the undisputed best CSS teacher on YouTube.",
+            res:[
+              { url:"https://www.youtube.com/@KevinPowell", text:"Kevin Powell — CSS YouTube channel", tags:["yt","free","must"] },
+              { url:"https://flexboxfroggy.com/", text:"Flexbox Froggy — interactive flexbox practice", tags:["free"] },
+              { url:"https://cssgridgarden.com/", text:"CSS Grid Garden — interactive grid practice", tags:["free"] },
+            ]
+          }
+        ]
+      },
+      {
+        label:"JavaScript — the real thing",
+        cards:[
+          {
+            title:"Core JavaScript",
+            desc:"var/let/const, scope and closures, prototype chain, this keyword, event loop, call stack, callbacks, promises, async/await, ES6+ features (arrow functions, destructuring, spread/rest, modules).",
+            res:[
+              { url:"https://javascript.info/", text:"javascript.info — the best written JS reference that exists", tags:["free","must","written"] },
+              { url:"https://www.youtube.com/playlist?list=PLlasXeu85E9cQ32gLCvAvr9vNaUccPVNP", text:"Namaste JavaScript — Akshay Saini (closures, event loop, this)", tags:["yt","free","must"] },
+            ]
+          },
+          {
+            title:"DOM manipulation & browser APIs",
+            desc:"querySelector, event listeners, fetch API, localStorage, FormData, Web APIs. Build small interactive things here — don't just watch, code along and break things.",
+            res:[
+              { url:"https://www.youtube.com/@SuperSimpleDev", text:"SuperSimpleDev — JavaScript full course (very practical)", tags:["yt","free"] },
+            ]
+          }
+        ]
+      }
+    ],
+    unlocks:"React, Node.js, TypeScript, browser extensions, any UI work"
+  },
+  {
+    num:"08", col:"c3",
+    title:"React.js",
+    sub:"the dominant frontend framework — most startups and product companies use this",
+    note:"do not skip to React without solid JavaScript fundamentals — it will hurt you later",
+    groups:[
+      {
+        label:"React fundamentals",
+        cards:[
+          {
+            title:"Core React",
+            desc:"JSX, functional components, props, state (useState), side effects (useEffect), conditional rendering, lists and keys, lifting state up.",
+            res:[
+              { url:"https://react.dev/learn", text:"react.dev — official docs (genuinely great, best starting point)", tags:["free","must","written"] },
+              { url:"https://www.youtube.com/@chaiaurcode", text:"Chai aur Code (Hitesh Choudhary) — React series", tags:["yt","free","must"] },
+              { url:"https://www.youtube.com/watch?v=bMknfKXIFA8", text:"freeCodeCamp — React 18 full course (10 hrs)", tags:["yt","free"] },
+            ]
+          },
+          {
+            title:"React intermediate",
+            desc:"useContext, useReducer, custom hooks, React Router v6 (SPA routing), React Query / Tanstack Query for data fetching, form handling with React Hook Form.",
+            res:[
+              { url:"https://www.youtube.com/watch?v=w7ejDZ8SWv8", text:"Traversy Media — React crash course", tags:["yt","free"] },
+            ]
+          }
+        ]
+      },
+      {
+        label:"TypeScript",
+        cards:[
+          {
+            title:"TypeScript — learn after React",
+            desc:"Types, interfaces, generics, union types, type inference, type narrowing. TypeScript is now the industry standard — every serious React/Node codebase uses it.",
+            res:[
+              { url:"https://www.totaltypescript.com/tutorials", text:"Total TypeScript — free interactive TypeScript tutorials", tags:["free","must"] },
+              { url:"https://www.youtube.com/watch?v=30LWjhZzg50", text:"freeCodeCamp — TypeScript for beginners (1 hr)", tags:["yt","free"] },
+            ]
+          }
+        ]
+      }
+    ],
+    unlocks:"full-stack projects, frontend internships, Next.js (SSR framework)"
+  },
+  {
+    num:"09", col:"c3",
+    title:"Node.js, Express & Backend APIs",
+    sub:"server-side JavaScript — build REST APIs and connect to databases",
+    note:null,
+    groups:[
+      {
+        label:"Node.js & Express",
+        cards:[
+          {
+            title:"Node.js fundamentals",
+            desc:"Event loop, CommonJS vs ES Modules, npm and package.json, streams and buffers, fs and path modules, the http module, environment variables.",
+            res:[
+              { url:"https://www.youtube.com/watch?v=BLl32FvcdVM", text:"freeCodeCamp — Node.js full course (7 hrs)", tags:["yt","free","must"] },
+              { url:"https://www.youtube.com/@chaiaurcode", text:"Chai aur Code — Node.js + Express backend series", tags:["yt","free"] },
+            ]
+          },
+          {
+            title:"Express.js + REST API design",
+            desc:"Routing, middleware pipeline, request/response cycle, REST conventions (GET/POST/PUT/DELETE/PATCH), error handling middleware, CORS, environment config.",
+            res:[
+              { url:"https://www.youtube.com/watch?v=SccSCuHhOw0", text:"Traversy Media — Express crash course", tags:["yt","free","must"] },
+            ]
+          },
+          {
+            title:"Authentication",
+            desc:"Sessions vs JWTs, bcrypt for password hashing, access + refresh tokens, OAuth 2.0 basics (Google login). Every real app needs auth — understand it properly.",
+            res:[
+              { url:"https://www.youtube.com/watch?v=-RCnNyD0L-s", text:"Web Dev Simplified — JWT authentication tutorial", tags:["yt","free"] },
+            ]
+          }
+        ]
+      },
+      {
+        label:"Databases in production",
+        cards:[
+          {
+            title:"PostgreSQL + Prisma ORM",
+            desc:"Connecting PostgreSQL to Node.js, schema design, migrations, one-to-many and many-to-many relationships, Prisma as a type-safe ORM. PostgreSQL is the right choice for most new projects.",
+            res:[
+              { url:"https://www.youtube.com/watch?v=qw--VYLpxG4", text:"freeCodeCamp — PostgreSQL full course", tags:["yt","free","must"] },
+              { url:"https://www.prisma.io/docs/getting-started", text:"Prisma ORM — official getting started docs", tags:["free","written"] },
+            ]
+          },
+          {
+            title:"MongoDB + Mongoose",
+            desc:"NoSQL document model, collections vs tables, CRUD operations, aggregation pipeline, Mongoose ODM for schema + validation in Node.js.",
+            res:[
+              { url:"https://www.youtube.com/watch?v=-56x56UppqQ", text:"freeCodeCamp — MongoDB crash course", tags:["yt","free"] },
+            ]
+          }
+        ]
+      }
+    ],
+    unlocks:"full-stack projects, backend internships, system design understanding"
+  },
+  {
+    num:"10", col:"c4",
+    title:"Docker & DevOps Basics",
+    sub:"how real software gets shipped — containers, CI/CD, cloud deployment",
+    note:"learn after you have at least one working full-stack project you can containerize",
+    groups:[
+      {
+        label:"Docker",
+        cards:[
+          {
+            title:"Docker — containerization",
+            desc:"Images vs containers, writing a Dockerfile, docker-compose for multi-container apps (app + database + cache), volumes, networking, pushing to Docker Hub. Docker makes your app run identically everywhere.",
+            res:[
+              { url:"https://www.youtube.com/watch?v=pg19Z8LL06w", text:"TechWorld with Nana — Docker for beginners (3 hrs)", tags:["yt","free","must"] },
+              { url:"https://www.youtube.com/watch?v=fqMOX6JJhGo", text:"freeCodeCamp — Docker networking, Dockerfile, commands", tags:["yt","free"] },
+              { url:"https://labs.play-with-docker.com/", text:"Play with Docker — free browser-based Docker playground", tags:["free"] },
+            ]
+          }
+        ]
+      },
+      {
+        label:"CI/CD & Cloud",
+        cards:[
+          {
+            title:"GitHub Actions — automated pipelines",
+            desc:"Automate testing and deployment on every code push. Set up a basic CI pipeline for your project — it's impressive on a resume and standard at every real company.",
+            res:[
+              { url:"https://www.youtube.com/watch?v=R8_veQiYBjI", text:"freeCodeCamp — GitHub Actions full course", tags:["yt","free","must"] },
+            ]
+          },
+          {
+            title:"Cloud basics — AWS or GCP free tier",
+            desc:"EC2 (virtual machines), S3 (object storage), deploying a Dockerized app to the cloud, IAM basics. You don't need certifications right now — just know how to deploy something live.",
+            res:[
+              { url:"https://www.youtube.com/watch?v=k1RI5locZE4", text:"freeCodeCamp — AWS basics crash course (3 hrs)", tags:["yt","free"] },
+              { url:"https://aws.amazon.com/free/", text:"AWS Free Tier — 12 months free access", tags:["free"] },
+            ]
+          }
+        ]
+      }
+    ],
+    unlocks:"real production deployment, DevOps roles, Kubernetes (next step)"
+  },
+  {
+    num:"11", col:"c2",
+    title:"System Design",
+    sub:"how to architect large-scale systems — start reading about this early even if you apply it later",
+    note:"fully applicable in 3rd/4th year — but forming this thinking early puts you way ahead",
+    groups:[
+      {
+        label:"core concepts",
+        cards:[
+          {
+            title:"System design fundamentals",
+            desc:"Scalability (vertical vs horizontal), load balancing, caching (Redis, CDN), SQL vs NoSQL trade-offs, CAP theorem, consistent hashing, rate limiting, message queues (Kafka, RabbitMQ), microservices vs monolith.",
+            res:[
+              { url:"https://github.com/donnemartin/system-design-primer", text:"System Design Primer — GitHub (most starred CS repo, free)", tags:["free","must","written"] },
+              { url:"https://www.youtube.com/@gkcs", text:"Gaurav Sen — system design YouTube (Indian, excellent)", tags:["yt","free","must"] },
+              { url:"https://www.youtube.com/@ByteByteGo", text:"ByteByteGo — visual system design explainers", tags:["yt","free"] },
+            ]
+          },
+          {
+            title:"Design practice — real systems",
+            desc:"Design Twitter, Design YouTube, Design WhatsApp, Design URL shortener. These are common interview questions for senior and intern roles at top companies. The Primer repo has walkthroughs.",
+            res:[
+              { url:"https://www.educative.io/courses/grokking-the-system-design-interview", text:"Grokking the System Design Interview (Educative) — worth it in 3rd year", tags:["paid"] },
+            ]
+          }
+        ]
+      }
+    ],
+    unlocks:"senior engineering roles, FAANG interviews, architect-level thinking"
+  },
+  {
+    num:"12", col:"c6",
+    title:"Competitive Programming",
+    sub:"optional — but massively sharpens problem-solving for top-tier placements",
+    note:"only pursue this if you genuinely enjoy it. don't force it. solid DSA first.",
+    groups:[
+      {
+        label:"platforms & approach",
+        cards:[
+          {
+            title:"Codeforces, CodeChef, ICPC",
+            desc:"Codeforces Div 3 → Div 2 is the standard progression. CodeChef long challenges for beginners. ICPC regional rounds look excellent on a resume and are taken seriously at top companies.",
+            res:[
+              { url:"https://codeforces.com/", text:"Codeforces — the best competitive programming platform globally", tags:["free"] },
+              { url:"https://www.codechef.com/", text:"CodeChef — Indian platform, beginner friendly contests", tags:["free"] },
+              { url:"https://www.youtube.com/watch?v=bVKHRtafgPc", text:"freeCodeCamp — Competitive programming beginner guide", tags:["yt","free"] },
+            ]
+          }
+        ]
+      }
+    ],
+    unlocks:"Google, Microsoft, Uber top-tier rounds — raw problem-solving speed"
+  }
+];
+
+const container = document.getElementById('stages');
+let sectionLabels = {
+  "00":"// start here",
+  "01":"// languages",
+  "05":"// computer science fundamentals",
+  "07":"// web development",
+  "10":"// devops & deployment",
+  "11":"// advanced",
+};
+
+stages.forEach((s, idx) => {
+  if (sectionLabels[s.num]) {
+    const div = document.createElement('div');
+    div.className = 'section-divider';
+    div.innerHTML = `<span>${sectionLabels[s.num]}</span>`;
+    container.appendChild(div);
+  }
+
+  const el = document.createElement('div');
+  el.className = 'stage';
+
+  const tagHTML = (tags) => tags.map(t => {
+    const map = { must:'tag-must', yt:'tag-yt', free:'tag-free', paid:'tag-paid', written:'tag-written' };
+    const label = { must:'must-do', yt:'YouTube', free:'free', paid:'paid', written:'written' };
+    return `<span class="tag ${map[t]||''}">${label[t]||t}</span>`;
+  }).join('');
+
+  const cardsHTML = (cards) => cards.map(c => `
+    <div class="topic-card">
+      <h4>${c.title}</h4>
+      <p class="topic-desc">${c.desc}</p>
+      <ul class="res-list">
+        ${c.res.map(r => `
+          <li class="res-item">
+            <span class="res-arrow">▸</span>
+            <span class="res-content">
+              <a href="${r.url}" target="_blank" rel="noopener">${r.text}</a>
+              ${tagHTML(r.tags)}
+            </span>
+          </li>
+        `).join('')}
+      </ul>
+    </div>
+  `).join('');
+
+  const groupsHTML = s.groups.map(g => `
+    <div class="group">
+      ${g.label ? `<div class="group-label">${g.label}</div>` : ''}
+      ${g.desc ? `<p class="group-desc">${g.desc}</p>` : ''}
+      ${cardsHTML(g.cards)}
+    </div>
+  `).join('');
+
+  el.innerHTML = `
+    <div class="stage-head" onclick="toggle(${idx})" aria-expanded="false">
+      <div class="stage-num ${s.col}">${s.num}</div>
+      <div class="stage-meta">
+        <div class="stage-title">${s.title}</div>
+        <div class="stage-sub">${s.sub}</div>
+      </div>
+      <div class="stage-arrow" id="arr${idx}">▸</div>
+    </div>
+    <div class="stage-body" id="body${idx}">
+      ${s.note ? `<div class="parallel-note">⚡ ${s.note}</div>` : ''}
+      ${groupsHTML}
+      ${s.unlocks ? `
+        <div class="unlocks-box">
+          <span class="unlocks-icon">🔓</span>
+          <span><strong>unlocks:</strong> ${s.unlocks}</span>
+        </div>
+      ` : ''}
+    </div>
+  `;
+
+  container.appendChild(el);
+});
+
+function toggle(i) {
+  const body = document.getElementById('body' + i);
+  const arr = document.getElementById('arr' + i);
+  const head = body.previousElementSibling;
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  arr.style.transform = isOpen ? '' : 'rotate(90deg)';
+  head.setAttribute('aria-expanded', String(!isOpen));
+}
+
+// open first stage by default
+toggle(0);
+
+// ── DARK MODE ──
+const html = document.documentElement;
+const btn = document.getElementById('themeBtn');
+const saved = localStorage.getItem('cse-theme');
+const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+function setTheme(dark) {
+  html.setAttribute('data-theme', dark ? 'dark' : 'light');
+  btn.textContent = dark ? '☀️' : '🌙';
+  localStorage.setItem('cse-theme', dark ? 'dark' : 'light');
+}
+
+// init
+setTheme(saved ? saved === 'dark' : prefersDark);
+btn.addEventListener('click', () => setTheme(html.getAttribute('data-theme') !== 'dark'));
+
+// ── SEARCH ──
+const searchInput = document.getElementById('searchInput');
+const searchCount = document.getElementById('searchCount');
+const allStages = document.querySelectorAll('.stage');
+
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.trim().toLowerCase();
+  if (!q) {
+    allStages.forEach(s => s.classList.remove('hidden'));
+    searchCount.textContent = '';
+    return;
+  }
+  let visible = 0;
+  allStages.forEach(s => {
+    const text = s.textContent.toLowerCase();
+    const match = text.includes(q);
+    s.classList.toggle('hidden', !match);
+    if (match) visible++;
+  });
+  searchCount.textContent = `${visible} of ${allStages.length}`;
+});
+</script>
+
+</body>
+</html>
